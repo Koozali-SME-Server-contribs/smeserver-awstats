@@ -1,0 +1,7 @@
+{
+    return "# awstats-ftp is disabled\n" unless ($AWStats{ftpstatus} || 'disabled') eq 'enabled';
+
+    my $cmd="/etc/e-smith/web/panels/manager/cgi-bin/.awstats/awstats.pl";
+    $OUT .= "35 * * * * root $cmd -update -config=ftp >/dev/null\n";
+}
+

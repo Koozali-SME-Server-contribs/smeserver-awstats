@@ -1,0 +1,56 @@
+{
+# ftp : proftpd
+    use warnings;
+    use esmith::ConfigDB;
+
+    my $configDB = esmith::ConfigDB->open or die("can't open Config DB");
+    my $domain = $configDB->get( 'DomainName' )->value;
+    my $DNREG = ($domain =~ s|\.|\\.|r);
+
+$OUT =<<HERE
+LogFile="/var/log/xferlog"
+LogType=F
+LogFormat="%time3 %other %host %bytesd %url %other %other %method %other %logname %other %code %other %other"
+LogSeparator="\\s"
+NotPageList=""
+SiteDomain="ftp.$domain"
+HostAliases="localhost 127.0.0.1 REGEX[${DNREG}\$]"
+LevelForBrowsersDetection=0
+LevelForOSDetection=0
+LevelForRefererAnalyze=0
+LevelForRobotsDetection=0
+LevelForWormsDetection=0
+LevelForSearchEnginesDetection=0
+UseFramesWhenCGI=0
+#DirData="/home/e-smith/awstats"
+DirData="/home/e-smith/files/users/admin/home/awstats"
+DirCgi="/cgi-bin"
+DirIcons="../../awstats"
+ShowLinksOnUrl=0
+ShowMenu=1
+ShowSummary=UVHB
+ShowMonthStats=UVHB
+ShowDaysOfMonthStats=HB
+ShowDaysOfWeekStats=HB
+ShowHoursStats=HB
+ShowDomainsStats=HB
+ShowHostsStats=HBL
+ShowAuthenticatedUsers=HBL
+ShowRobotsStats=0
+ShowEMailSenders=0
+ShowEMailReceivers=0
+ShowSessionsStats=1
+ShowPagesStats=PBEX
+ShowFileTypesStats=HB
+ShowFileSizesStats=0
+ShowBrowsersStats=0
+ShowOSStats=0
+ShowOriginStats=0
+ShowKeyphrasesStats=0
+ShowKeywordsStats=0
+ShowMiscStats=0
+ShowHTTPErrorsStats=0
+ShowSMTPErrorsStats=0
+
+HERE
+}

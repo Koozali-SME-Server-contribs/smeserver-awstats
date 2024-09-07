@@ -1,0 +1,50 @@
+{
+	use esmith::config;
+	use esmith::db;
+
+	$OUT = "\n# AWStats Advanced Web Statistics, RPM provided by www.neddix.de\n";
+
+	local %services;
+	$services{'AWStats'} = $AWStats;
+
+	my $status = db_get_prop(\%services, "AWStats", "status");
+
+	if (defined $status && $status eq "enabled")
+	{
+		my $cmd="/bin/nice /sbin/e-smith/awstats-pp -s -n";
+		my $freq = db_get_prop(\%services, "AWStats", 'Freq');
+		if ($freq eq '5m') {
+			$OUT .= "*/5 * * * * root $cmd\n";
+		}
+		elsif ($freq eq '10m') {
+			$OUT .= "*/10 * * * * root $cmd\n";
+		}
+		elsif ($freq eq '15m') {
+			$OUT .= "*/15 * * * * root $cmd\n";
+		}
+		elsif ($freq eq '30m') {
+			$OUT .= "*/30 * * * * root $cmd\n";
+		}
+		elsif ($freq eq '1h') {
+			$OUT .= "13 * * * * root $cmd\n";
+		}
+		elsif ($freq eq '2h') {
+			$OUT .= "13 */2 * * * root $cmd\n";
+		}
+		elsif ($freq eq '4h') {
+			$OUT .= "13 */4 * * * root $cmd\n";
+		}
+		elsif ($freq eq '8h') {
+			$OUT .= "13 */8 * * * root $cmd\n";
+		}
+		elsif ($freq eq '12h') {
+			$OUT .= "13 */12 * * * root $cmd\n";
+		} else {
+			$OUT .= "# Parameter Freq not vaild, using default\n";
+			$OUT .= "*/15 * * * * root $cmd\n";
+		}
+	} else {
+		$OUT .= "#disabled";
+	}
+}
+

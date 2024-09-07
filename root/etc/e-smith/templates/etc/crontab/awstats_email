@@ -1,0 +1,6 @@
+{
+    return "# awstats-mail is disabled\n" unless ($AWStats{mailstatus} || 'disabled') eq 'enabled';
+
+    my $cmd="/etc/e-smith/web/panels/manager/cgi-bin/.awstats/awstats.pl";
+    $OUT .= "45 * * * * root $cmd -update -config=mail >/dev/null\n";
+}

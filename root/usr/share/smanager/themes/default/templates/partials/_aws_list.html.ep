@@ -1,0 +1,74 @@
+<div id='aws_list'>
+
+    %= form_for '/awstats' => (method => 'POST') => begin
+	%= submit_button l('aws_BUTTON_CONFIGURE'), class => 'action'
+        %= hidden_field 'trt' => 'CNF'
+	<p>
+    % if ( $aws_datas->{status} ne 'enabled' ) {
+	<h4><%= $c->l('aws_DISABLED') %></h4>
+    %   if ($aws_datas->{username} eq 'admin' and $aws_datas->{mailstatus} eq 'enabled') {
+            <br>No WEB stats but <b>MAIL stats</b> are available -> <a href='awstats2?CsrfDef=TOKEN&trt=SHW&Domain=mail'> Here...</a><br>
+    %   }
+    %   if ($aws_datas->{username} eq 'admin' and $aws_datas->{ftpstatus} eq 'enabled') {
+            <br>No WEB stats but <b>FTP stats</b> are available -> <a href='awstats2?CsrfDef=TOKEN&trt=SHW&Domain=ftp'> Here...</a><br>
+    %   }
+    % } else {
+	<h2><%= $c->l('aws_DOMAINS_TITLE') %></h2>
+
+	%=l 'aws_STATS_NOTE'
+	
+	<table class="sme-border"><tbody>
+	<tr><th class='sme-border'>
+    	    %=l 'DOMAIN_NAME'
+    	</th><th class='sme-border'>
+    	    %=l 'DESCRIPTION_BRIEF'
+    	</th><th class='sme-border'>
+    	    %=l 'aws_CONTENT'
+    	</th><th class='sme-border'>AWStats</th>
+    	<th class='sme-border'>
+    	    %=l 'aws_LABEL_STATUS'
+    	</th></tr>
+
+    %   foreach my $domain ( @$domains ) {
+        <tr>
+            %= t td => (class => 'sme-border') => $domain->{Domain}
+            %= t td => (class => 'sme-border') => $domain->{'Description'}
+            %= t td => (class => 'sme-border') => $domain->{'Content'}
+    %    my $actionShow = l("$domain->{AWStats}");
+    %	 if ( $domain->{AWStats} eq 'Show' ) {
+    %    	$actionShow = "<a href='awstats2?CsrfDef=TOKEN&trt=SHW&Domain=" . $domain->{Domain} . "'>" . l("$domain->{AWStats}") . "</a>";
+    %	 }
+    	    <td class='sme-border'><%= $c->render_to_string(inline => $actionShow) %></td>
+            %= t td => (class => 'sme-border') => $domain->{'Status'}
+    	</tr>
+    %	}
+    %	if ( $aws_datas->{mailstatus} eq 'enabled' ) {
+        <tr>
+            %= t td => (class => 'sme-border') => 'mail'
+            %= t td => (class => 'sme-border') => 'Qmail stats'
+            %= t td => (class => 'sme-border') => ''
+    %    my $actionShow = "<a href='awstats2?CsrfDef=TOKEN&trt=SHW&Domain=mail'>Show...</a>";
+    	    <td class='sme-border'><%= $c->render_to_string(inline => $actionShow) %></td>
+            %= t td => (class => 'sme-border') => 'active'
+    	</tr>
+    %	}
+
+    %	if ( $aws_datas->{ftpstatus} eq 'enabled' ) {
+        <tr>
+            %= t td => (class => 'sme-border') => 'ftp'
+            %= t td => (class => 'sme-border') => 'Ftp stats'
+            %= t td => (class => 'sme-border') => ''
+    %    my $actionShow = "<a href='awstats2?CsrfDef=TOKEN&trt=SHW&Domain=ftp'>Show...</a>";
+    	    <td class='sme-border'><%= $c->render_to_string(inline => $actionShow) %></td>
+            %= t td => (class => 'sme-border') => 'active'
+    	</tr>
+    %	}
+    	</tbody></table>
+	</p>
+    %}
+    %	if ( $aws_datas->{logres} ) {
+	    <p>Web stats: <%= $c->render_to_string(inline => $aws_datas->{logres}) %></p> 
+    %}
+	<p><%= $c->l( 'aws_COPYRIGHT') %></p>
+    % end
+</div>

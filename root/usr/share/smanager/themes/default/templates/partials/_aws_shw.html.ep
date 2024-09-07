@@ -1,0 +1,4 @@
+<div id='aws_shw'>
+	%= $c->render_to_string(inline => $modul)
+	%=l 'aws_COPYRIGHT'
+</div>

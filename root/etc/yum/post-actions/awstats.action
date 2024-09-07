@@ -1,0 +1,2 @@
+awstats:install:/etc/e-smith/events/actions/awstats-upgrade
+awstats:update:/etc/e-smith/events/actions/awstats-upgrade

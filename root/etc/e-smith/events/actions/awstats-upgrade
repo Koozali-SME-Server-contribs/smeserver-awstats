@@ -1,0 +1,29 @@
+#!/bin/bash
+
+if [[ -d /var/www/awstats/ ]]; then
+  cp -a /var/www/awstats/icon/* /etc/e-smith/web/panels/manager/html/awstats/icon
+  cp -a /var/www/awstats/awstats.pl /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a /var/www/awstats/lang /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a /var/www/awstats/lib /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a /var/www/awstats/plugins /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+else
+  rootdir='/usr/share/awstats/'
+  cp -a $rootdir/wwwroot/icon/* /etc/e-smith/web/panels/manager/html/awstats/icon
+  cp -a $rootdir/wwwroot/cgi-bin/awstats.pl /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a $rootdir/lang /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a $rootdir/lib /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+  cp -a $rootdir/plugins /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+fi
+chmod -R 770 /etc/e-smith/web/panels/manager/cgi-bin/.awstats
+
+#cd /etc/e-smith/web/panels/manager/html/awstats/
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/os /etc/e-smith/web/panels/manager/html/awstats/os
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/flags /etc/e-smith/web/panels/manager/html/awstats/flags
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/browser /etc/e-smith/web/panels/manager/html/awstats/browser
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/clock /etc/e-smith/web/panels/manager/html/awstats/clock
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/mime /etc/e-smith/web/panels/manager/html/awstats/mime
+ln -sf /etc/e-smith/web/panels/manager/html/awstats/icon/other /etc/e-smith/web/panels/manager/html/awstats/other
+
+echo "AWStats upgrade complete"
+
+

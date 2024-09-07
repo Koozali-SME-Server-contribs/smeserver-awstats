@@ -1,0 +1,139 @@
+<div id='aws_conf'>
+    %= form_for '/awstats2' => (method => 'POST') => begin
+	<h2><%=l 'aws_CONFIG_TITLE'%></h2>
+	<p><span class=label>
+	%=l 'aws_STATUS', class => 'label'
+	</span><span class=data>
+	% param 'Status' => $aws_datas->{status} unless param 'Status';
+	%= select_field 'Status' => [[(l 'ENABLED') => 'enabled'], [ (l 'DISABLED') => 'disabled']], class => 'input'
+	</span><span class=label2>
+	%=l 'aws_MAILSTATUS'
+	</span><span class=data>
+	% param 'Mailstatus' => $aws_datas->{mailstatus} unless param 'Mailstatus';
+	%= select_field 'Mailstatus' => [[(l 'ENABLED') => 'enabled'], [ (l 'DISABLED') => 'disabled']], class => 'input'
+	</span><span class=label2>
+	%=l 'aws_FTPSTATUS'
+	</span><span class=data>
+	% param 'Ftpstatus' => $aws_datas->{ftpstatus} unless param 'Ftpstatus';
+	%= select_field 'Ftpstatus' => [[(l 'ENABLED') => 'enabled'], [ (l 'DISABLED') => 'disabled']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_FREQUENCY'
+	</span><span class=data>
+	% param 'Freq' => $aws_datas->{freq} unless param 'Freq';
+	%= select_field 'Freq', $c->freq_options_list(), class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_NO_LOCAL_IP', class => 'label'
+	</span><span class=data>
+	% param 'SkipLocalIP' => $aws_datas->{skipLocalIP} unless param 'SkipLocalIP';
+	%= select_field 'SkipLocalIP' => [[ (l 'YES') => 'yes'], [ (l 'NO') => 'no']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_NO_EXTERNAL_IP', class => 'label'
+	</span><span class=data>
+	% param 'SkipExternalIP' => $aws_datas->{skipExternalIP} unless param 'SkipExternalIP';
+	%= select_field 'SkipExternalIP' => [[(l 'NO') => 'no'], [(l 'aws_YES_EXT_IP') => 'yes'], [(l 'aws_YES_EXT_IP_MSK') => 'mask']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_NO_LOCAL', class => 'label'
+	</span><span class=data>
+	% param 'SkipLocalNetworks' => $aws_datas->{skipLocalNetworks} unless param 'SkipLocalNetworks';
+	%= select_field 'SkipLocalNetworks' => [[ (l 'YES') => 'yes'], [ (l 'NO') => 'no']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_FRAME', class => 'label'
+	</span><span class=data>
+	% param 'UserFramesWhenCGI' => $aws_datas->{userFramesWhenCGI} unless param 'UserFramesWhenCGI';
+	%= select_field 'UserFramesWhenCGI' => [[ (l 'YES') => 'yes'], [ (l 'NO') => 'no']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_LANGUAGE'
+	</span><span class=data>
+	% param 'Language' => $aws_datas->{language} unless param 'Language';
+	%= select_field 'Language', $c->language_options_list(), class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_RAWLOG', class => 'label'
+	</span><span class=data>
+	% param 'Rawlog' => $aws_datas->{rawlog} unless param 'Rawlog';
+	%= select_field 'Rawlog' => [[ (l 'YES') => 'yes'], [ (l 'NO') => 'no']], class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_DOMAINS', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfDomain' => $aws_datas->{maxNbOfDomain} unless param 'MaxNbOfDomain';
+	%= text_field 'MaxNbOfDomain' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_HOSTS', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfHosts' => $aws_datas->{maxNbOfHosts} unless param 'MaxNbOfHosts';
+	%= text_field 'MaxNbOfHosts' => size => '5', class => 'input'
+	</span>
+	<span class=label>
+	%=l 'aws_MIN_HIT_HOSTS', class => 'label'
+	</span><span class=data>
+	% param 'MinHitHost' => $aws_datas->{minHitHost} unless param 'MinHitHost';
+	%= text_field 'MinHitHost' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_PAGES', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfPages' => $aws_datas->{maxNbOfPage} unless param 'MaxNbOfPages';
+	%= text_field 'MaxNbOfPages' => size => '5', class => 'input'
+	</span>
+	<span class=label>
+	%=l 'aws_MIN_HIT_PAGES', class => 'label'
+	</span><span class=data>
+	% param 'MinHitPAge' => $aws_datas->{minHitPage} unless param 'MinHitPAge';
+	%= text_field 'MinHitPAge' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_ROBOTS', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfRobot' => $aws_datas->{maxNbOfRobot} unless param 'MaxNbOfRobot';
+	%= text_field 'MaxNbOfRobot' => size => '5', class => 'input'
+	</span>
+	<span class=label>
+	%=l 'aws_MIN_HIT_ROBOT', class => 'label'
+	</span><span class=data>
+	% param 'MinHitRobot' => $aws_datas->{minHitRobot} unless param 'MinHitRobot';
+	%= text_field 'MinHitRobot' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_REFERER', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfReferer' => $aws_datas->{maxNbOfReferer} unless param 'MaxNbOfReferer';
+	%= text_field 'MaxNbOfReferer' => size => '5', class => 'input'
+	</span>
+	<span class=label>
+	%=l 'aws_MIN_HIT_REFERER' => size => '5', class => 'label'
+	</span><span class=data>
+	% param 'MinHitRefer' => $aws_datas->{minHitRefer} unless param 'MinHitRefer';
+	%= text_field 'MinHitRefer' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_MAX_KEYWORDS', class => 'label'
+	</span><span class=data>
+	% param 'MaxNbOfKeywords' => $aws_datas->{maxNbOfKeywords} unless param 'MaxNbOfKeywords';
+	%= text_field 'MaxNbOfKeywords' => size => '5', class => 'input'
+	</span>
+	<span class=label>
+	%=l 'aws_MIN_HIT_KEYWORDS', class => 'label'
+	</span><span class=data>
+	% param 'MinHitKeyword' => $aws_datas->{minHitKeyword} unless param 'MinHitKeyword';
+	%= text_field 'MinHitKeyword' => size => '5', class => 'input'
+	</span></p>
+	<p><span class=label>
+	%=l 'aws_BAR_SIZE', class => 'label'
+	</span><span class=data>
+	% param 'BarSize' => $aws_datas->{barSize} unless param 'BarSize';
+	%= select_field 'BarSize' => [[(l 'MEDIUM') => 'medium'], [(l 'SMALL') => 'small'], [(l 'LARGE') => 'large']], class => 'input'
+	</span></p>
+    <div class='center'>
+	%= submit_button $c->l('SAVE'), class => 'action'
+    </div>
+	%= hidden_field 'trt' => 'UPD'
+    %end
+</div>
