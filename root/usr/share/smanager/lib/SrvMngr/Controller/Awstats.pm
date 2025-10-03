@@ -26,12 +26,12 @@ use SrvMngr qw(theme_list init_session);
 
 use POSIX qw(strftime);
 
-use esmith::DomainsDB;
-use esmith::ConfigDB;
+use esmith::DomainsDB::UTF8;
+use esmith::ConfigDB::UTF8;
 
 
-our $ddb = esmith::DomainsDB->open || die "Couldn't open domains db";
-our $cdb = esmith::ConfigDB->open || die "Couldn't open configuration db";
+my $ddb;
+my $cdb;
 
 our $awsdirdata="/home/e-smith/files/users/admin/home/awstats";
 our $REGEXP_DOMAIN = qq([a-zA-Z0-9\-\.]+);
@@ -43,6 +43,9 @@ sub main {
 
     my %aws_datas = ();
     my $title = $c->l('aws_FORM_TITLE');
+
+	$ddb = esmith::DomainsDB::UTF8->open || die "Couldn't open domains db";
+	$cdb = esmith::ConfigDB::UTF8->open || die "Couldn't open configuration db";
 
     $aws_datas{trt} = 'LST';
 
@@ -99,6 +102,9 @@ sub do_display {
     my %aws_datas = ();
     my $title = $c->l('aws_FORM_TITLE');
     my $result;
+
+	$ddb = esmith::DomainsDB::UTF8->open || die "Couldn't open domains db";
+	$cdb = esmith::ConfigDB::UTF8->open || die "Couldn't open configuration db";
 
     my $trt = $c->param('trt') || 'LST';
     my $domain = $c->param('Domain');
@@ -160,6 +166,9 @@ sub do_update {
   my %aws_datas = ();
   $aws_datas{trt} = $trt;
   my ($res, $result) = '';
+
+	$ddb = esmith::DomainsDB::UTF8->open || die "Couldn't open domains db";
+	$cdb = esmith::ConfigDB::UTF8->open || die "Couldn't open configuration db";
 
   if ( $trt eq 'UPD' ) {
 
@@ -279,7 +288,7 @@ sub do_update {
 	return $c->render( 'awstats' );
     }
 
-#    $cdb = esmith::ConfigDB->open();
+#    $cdb = esmith::ConfigDB::UTF8->open();
 
     my $message = "'AWStats configuration' update ($trt) DONE";
     $c->app->log->info($message);

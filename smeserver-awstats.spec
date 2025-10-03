@@ -4,7 +4,7 @@
 
 %define realname smeserver-awstats
 %define version 1.4
-%define release 15
+%define release 16
 
 Summary:  SME Server integration rpm for awstats
 Name: %{realname}
@@ -26,6 +26,9 @@ AutoReqProv: no
 SME Server integration rpm for awstats.
 
 %changelog
+* Fri Oct 03 2025 Brian Read <brianr@koozali.org> 1.4-16.sme
+- Apply UTF8 to DomainDB and ConfigDB and fix potential caching problem [SME: 13209]
+
 * Fri Oct 03 2025 Brian Read <brianr@koozali.org> 1.4-15.sme
 - Remove smanager-refresh from spec file [SME: 13212]
 
