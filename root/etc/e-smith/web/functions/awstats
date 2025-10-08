@@ -237,7 +237,7 @@ sub showInitial ($$)
       }
 
 
-      print $q->startform (-method => 'POST', -action => $q->url (-absolute => 1));
+      print $q->start_form (-method => 'POST', -action => $q->url (-absolute => 1));
 
       my $mydom = @mydom;
       if ($mydom == 0)
@@ -548,7 +548,7 @@ sub confAWStats ($)
 
     esmith::cgi::genHeaderNonCacheable ($q, \%conf, 'Configure AWStats'.$version);
 
-    print $q->startform (-method => 'POST',
+    print $q->start_form (-method => 'POST',
                          -action => $q->url (-absolute => 1));
 
         print $q->table ({border => 0, cellspacing => 0, cellpadding => 0},
@@ -833,7 +833,7 @@ sub deleteStats ($)
 
     esmith::cgi::genHeaderNonCacheable ($q, \%conf, 'Delete statistics');
 
-    print $q->startform
+    print $q->start_form
         (-method => 'POST', -action => $q->url (-absolute => 1));
 
     my $domain = $q->param ('domain');
@@ -850,7 +850,7 @@ sub deleteStats ($)
                           -override => 1,
                           -default  => 'performDelete');
 
-    print $q->endform;
+    print $q->end_form;
     esmith::cgi::genFooter ($q);
     return;
 }
@@ -922,7 +922,7 @@ sub modifyOptions ($$)
         print $q->hr;
     }
 
-    print $q->startform (-method => 'POST', -action => $q->url (-absolute => 1));
+    print $q->start_form (-method => 'POST', -action => $q->url (-absolute => 1));
 
     # find system users
     my @userlist = ('admin','everyone');
