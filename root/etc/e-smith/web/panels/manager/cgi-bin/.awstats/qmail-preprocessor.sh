@@ -9,6 +9,6 @@ RR=$(/bin/basename $RR)
 LR=$(/bin/cat /var/log/qmail/.recent-rotated)
 echo "RR: $RR LR: $LR"
 /usr/bin/test "$LR" != "$RR" && SRC="/var/log/qmail/$RR" && echo $RR > /var/log/qmail/.recent-rotated
-/bin/cat $SRC /var/log/qmail/current | /usr/local/bin/tai64nlocal | /usr/bin/perl /usr/share/awstats/tools/maillogconvert.pl standard | /bin/grep -v ' alias-localdelivery-'
+/bin/cat $SRC /var/log/qmail/current | /usr/bin/tai64nlocal | /usr/bin/perl /usr/share/awstats/tools/maillogconvert.pl standard | /bin/grep -v ' alias-localdelivery-'
 /bin/rm -f /var/log/qmail/awstats_dummy.s
 
