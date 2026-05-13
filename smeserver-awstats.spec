@@ -4,7 +4,7 @@
 
 %define realname smeserver-awstats
 %define version 1.4
-%define release 18
+%define release 19
 
 Summary:  SME Server integration rpm for awstats
 Name: %{realname}
@@ -26,6 +26,9 @@ AutoReqProv: no
 SME Server integration rpm for awstats.
 
 %changelog
+* Tue May 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.4-19.sme
+- remove old manager panel
+
 * Tue Nov 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.4-18.sme
 - fix tai64nlocal path
 
